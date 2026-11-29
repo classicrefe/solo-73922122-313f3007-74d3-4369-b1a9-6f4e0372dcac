@@ -1,0 +1,14 @@
+services:
+  api:
+    build: .
+    container_name: continuity-api
+    ports:
+      - "8000:8000"
+    environment:
+      CONTINUITY_DB: /data/scene.db
+    volumes:
+      - continuity-data:/data
+    restart: unless-stopped
+
+volumes:
+  continuity-data:
