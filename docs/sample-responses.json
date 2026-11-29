@@ -1,0 +1,386 @@
+{
+  "correction_response": {
+    "http_status": 200,
+    "body_excerpt": {
+      "saved": true,
+      "shot_id": 12,
+      "lock": {
+        "shot_id": 12,
+        "shot_position": 3,
+        "shot_label": "镜头 3",
+        "take_id": 16,
+        "take_position": 1,
+        "take_label": "3A",
+        "locked_at": "2026-11-29T23:37:18+00:00"
+      },
+      "plan_feasible": false
+    }
+  },
+  "get_scene_no_global_selection": {
+    "http_status": 200,
+    "plan": {
+      "feasible": false,
+      "locked_takes": [
+        {
+          "shot_id": 10,
+          "shot_position": 1,
+          "shot_label": "镜头 1",
+          "take_id": 13,
+          "take_position": 1,
+          "take_label": "1A",
+          "locked_at": "2026-11-29T23:37:18+00:00"
+        },
+        {
+          "shot_id": 12,
+          "shot_position": 3,
+          "shot_label": "镜头 3",
+          "take_id": 16,
+          "take_position": 1,
+          "take_label": "3A",
+          "locked_at": "2026-11-29T23:37:18+00:00"
+        }
+      ],
+      "selection": null,
+      "reasons": [
+        {
+          "code": "NO_GLOBAL_SELECTION",
+          "message": "每个接点都各自找得到可接组合，但没有一套选法能接完一整场。最短冲突段为连续镜头 镜头 1→3（共 3 个镜头）；取中间镜头 2「镜头 2」来看，素材 2A 能接完它的左段，素材 2B 能接完它的右段，两组素材没有交集，因此不存在贯穿整场的同一条中间素材。",
+          "shot_id": 11,
+          "shot_position": 2,
+          "take_id": null,
+          "take_label": null,
+          "cut_position": null,
+          "prop_name": null,
+          "left_state": null,
+          "right_state": null,
+          "segment_witness": {
+            "start_position": 1,
+            "end_position": 3,
+            "middle_shot_id": 11,
+            "middle_shot_position": 2,
+            "middle_shot_label": "镜头 2",
+            "left_finishing_takes": [
+              {
+                "middle_take": {
+                  "shot_id": 11,
+                  "shot_position": 2,
+                  "shot_label": "镜头 2",
+                  "take_id": 14,
+                  "take_position": 1,
+                  "take_label": "2A",
+                  "locked": false,
+                  "head_states": {
+                    "杯子": "桌上"
+                  },
+                  "tail_states": {
+                    "杯子": "桌上"
+                  }
+                },
+                "selection": [
+                  {
+                    "shot_id": 10,
+                    "shot_position": 1,
+                    "shot_label": "镜头 1",
+                    "take_id": 13,
+                    "take_position": 1,
+                    "take_label": "1A",
+                    "locked": true,
+                    "head_states": {
+                      "杯子": "桌上"
+                    },
+                    "tail_states": {
+                      "杯子": "桌上"
+                    }
+                  },
+                  {
+                    "shot_id": 11,
+                    "shot_position": 2,
+                    "shot_label": "镜头 2",
+                    "take_id": 14,
+                    "take_position": 1,
+                    "take_label": "2A",
+                    "locked": false,
+                    "head_states": {
+                      "杯子": "桌上"
+                    },
+                    "tail_states": {
+                      "杯子": "桌上"
+                    }
+                  }
+                ]
+              }
+            ],
+            "right_finishing_takes": [
+              {
+                "middle_take": {
+                  "shot_id": 11,
+                  "shot_position": 2,
+                  "shot_label": "镜头 2",
+                  "take_id": 15,
+                  "take_position": 2,
+                  "take_label": "2B",
+                  "locked": false,
+                  "head_states": {
+                    "杯子": "手里"
+                  },
+                  "tail_states": {
+                    "杯子": "手里"
+                  }
+                },
+                "selection": [
+                  {
+                    "shot_id": 11,
+                    "shot_position": 2,
+                    "shot_label": "镜头 2",
+                    "take_id": 15,
+                    "take_position": 2,
+                    "take_label": "2B",
+                    "locked": false,
+                    "head_states": {
+                      "杯子": "手里"
+                    },
+                    "tail_states": {
+                      "杯子": "手里"
+                    }
+                  },
+                  {
+                    "shot_id": 12,
+                    "shot_position": 3,
+                    "shot_label": "镜头 3",
+                    "take_id": 16,
+                    "take_position": 1,
+                    "take_label": "3A",
+                    "locked": true,
+                    "head_states": {
+                      "杯子": "手里"
+                    },
+                    "tail_states": {
+                      "杯子": "手里"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "lock_attempt_409": {
+    "http_status": 409,
+    "body": {
+      "changed": false,
+      "kept_lock": null,
+      "reason": {
+        "code": "LOCK_WOULD_BREAK_SCENE",
+        "message": "镜头 2「镜头 2」锁定素材「2A」会让整场接不上，已退回；原锁片保持不变",
+        "shot_id": 11,
+        "shot_position": 2,
+        "candidate_take_id": 14,
+        "candidate_take_label": "2A",
+        "kept_lock": null,
+        "trial_locks": [
+          {
+            "shot_id": 10,
+            "shot_position": 1,
+            "shot_label": "镜头 1",
+            "take_id": 13,
+            "take_label": "1A",
+            "is_trial_candidate": false
+          },
+          {
+            "shot_id": 11,
+            "shot_position": 2,
+            "shot_label": "镜头 2",
+            "take_id": 14,
+            "take_label": "2A",
+            "is_trial_candidate": true
+          },
+          {
+            "shot_id": 12,
+            "shot_position": 3,
+            "shot_label": "镜头 3",
+            "take_id": 16,
+            "take_label": "3A",
+            "is_trial_candidate": false
+          }
+        ],
+        "reasons": [
+          {
+            "code": "CUT_STATE_MISMATCH",
+            "message": "接点 2→3 上素材「2A」与素材「3A」接不上：道具「杯子」左条片尾「桌上」，右条片头「手里」（两侧镜头的全部素材组合都在此接点接不上）",
+            "shot_id": 12,
+            "shot_position": 3,
+            "take_id": 16,
+            "take_label": "3A",
+            "cut_position": 2,
+            "prop_name": "杯子",
+            "left_state": "桌上",
+            "right_state": "手里",
+            "segment_witness": null
+          },
+          {
+            "code": "NO_SUPPORTING_TAKE",
+            "message": "接点 2→3 没有任何可接的素材组合，整场无解（该镜头已锁定，锁片与相邻镜头接不上）",
+            "shot_id": 12,
+            "shot_position": 3,
+            "take_id": null,
+            "take_label": null,
+            "cut_position": 2,
+            "prop_name": null,
+            "left_state": null,
+            "right_state": null,
+            "segment_witness": null
+          }
+        ]
+      },
+      "plan": {
+        "feasible": false,
+        "locked_takes": [
+          {
+            "shot_id": 10,
+            "shot_position": 1,
+            "shot_label": "镜头 1",
+            "take_id": 13,
+            "take_position": 1,
+            "take_label": "1A",
+            "locked_at": "2026-11-29T23:37:18+00:00"
+          },
+          {
+            "shot_id": 12,
+            "shot_position": 3,
+            "shot_label": "镜头 3",
+            "take_id": 16,
+            "take_position": 1,
+            "take_label": "3A",
+            "locked_at": "2026-11-29T23:37:18+00:00"
+          }
+        ],
+        "selection": null,
+        "reasons": [
+          {
+            "code": "NO_GLOBAL_SELECTION",
+            "message": "每个接点都各自找得到可接组合，但没有一套选法能接完一整场。最短冲突段为连续镜头 镜头 1→3（共 3 个镜头）；取中间镜头 2「镜头 2」来看，素材 2A 能接完它的左段，素材 2B 能接完它的右段，两组素材没有交集，因此不存在贯穿整场的同一条中间素材。",
+            "shot_id": 11,
+            "shot_position": 2,
+            "take_id": null,
+            "take_label": null,
+            "cut_position": null,
+            "prop_name": null,
+            "left_state": null,
+            "right_state": null,
+            "segment_witness": {
+              "start_position": 1,
+              "end_position": 3,
+              "middle_shot_id": 11,
+              "middle_shot_position": 2,
+              "middle_shot_label": "镜头 2",
+              "left_finishing_takes": [
+                {
+                  "middle_take": {
+                    "shot_id": 11,
+                    "shot_position": 2,
+                    "shot_label": "镜头 2",
+                    "take_id": 14,
+                    "take_position": 1,
+                    "take_label": "2A",
+                    "locked": false,
+                    "head_states": {
+                      "杯子": "桌上"
+                    },
+                    "tail_states": {
+                      "杯子": "桌上"
+                    }
+                  },
+                  "selection": [
+                    {
+                      "shot_id": 10,
+                      "shot_position": 1,
+                      "shot_label": "镜头 1",
+                      "take_id": 13,
+                      "take_position": 1,
+                      "take_label": "1A",
+                      "locked": true,
+                      "head_states": {
+                        "杯子": "桌上"
+                      },
+                      "tail_states": {
+                        "杯子": "桌上"
+                      }
+                    },
+                    {
+                      "shot_id": 11,
+                      "shot_position": 2,
+                      "shot_label": "镜头 2",
+                      "take_id": 14,
+                      "take_position": 1,
+                      "take_label": "2A",
+                      "locked": false,
+                      "head_states": {
+                        "杯子": "桌上"
+                      },
+                      "tail_states": {
+                        "杯子": "桌上"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "right_finishing_takes": [
+                {
+                  "middle_take": {
+                    "shot_id": 11,
+                    "shot_position": 2,
+                    "shot_label": "镜头 2",
+                    "take_id": 15,
+                    "take_position": 2,
+                    "take_label": "2B",
+                    "locked": false,
+                    "head_states": {
+                      "杯子": "手里"
+                    },
+                    "tail_states": {
+                      "杯子": "手里"
+                    }
+                  },
+                  "selection": [
+                    {
+                      "shot_id": 11,
+                      "shot_position": 2,
+                      "shot_label": "镜头 2",
+                      "take_id": 15,
+                      "take_position": 2,
+                      "take_label": "2B",
+                      "locked": false,
+                      "head_states": {
+                        "杯子": "手里"
+                      },
+                      "tail_states": {
+                        "杯子": "手里"
+                      }
+                    },
+                    {
+                      "shot_id": 12,
+                      "shot_position": 3,
+                      "shot_label": "镜头 3",
+                      "take_id": 16,
+                      "take_position": 1,
+                      "take_label": "3A",
+                      "locked": true,
+                      "head_states": {
+                        "杯子": "手里"
+                      },
+                      "tail_states": {
+                        "杯子": "手里"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}

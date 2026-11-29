@@ -603,7 +603,9 @@ def create_app(database_path: Optional[str] = None) -> FastAPI:
                     content={
                         "changed": False,
                         "kept_lock": previous.model_dump() if previous else None,
-                        "reason": _conflict_payload(shot, candidate, plan, previous),
+                        "reason": _conflict_payload(
+                            shot, candidate, plan, previous, trial
+                        ),
                         "plan": kept_plan.model_dump(),
                     },
                 )
@@ -652,7 +654,32 @@ def _conflict_payload(
     candidate: sqlite3.Row,
     plan: continuity.Plan,
     previous: Optional[LockOut],
+    trial_scene: SceneData,
 ) -> dict:
+    """Diagnose a rejected lock using the candidate take plus every other lock.
+
+    The returned ``trial_locks`` lists exactly which takes were treated as
+    locked while solving: the candidate for the target shot and the untouched
+    locks on every other shot.  ``plan`` is the whole-scene result computed
+    under that trial view; the database keeps the previous lock and the
+    caller separately returns the kept (unchanged) whole-scene plan.
+    """
+    shot_by_id = {item.id: item for item in trial_scene.shots}
+    trial_locks = []
+    for trial_shot in trial_scene.shots:
+        if trial_shot.locked_take_id is None:
+            continue
+        take = next((t for t in trial_shot.takes if t.id == trial_shot.locked_take_id), None)
+        trial_locks.append(
+            {
+                "shot_id": trial_shot.id,
+                "shot_position": trial_shot.position,
+                "shot_label": trial_shot.label,
+                "take_id": trial_shot.locked_take_id,
+                "take_label": take.label if take is not None else None,
+                "is_trial_candidate": trial_shot.id == shot["id"],
+            }
+        )
     return {
         "code": "LOCK_WOULD_BREAK_SCENE",
         "message": (
@@ -664,6 +691,7 @@ def _conflict_payload(
         "candidate_take_id": candidate["id"],
         "candidate_take_label": candidate["label"],
         "kept_lock": previous.model_dump() if previous else None,
+        "trial_locks": trial_locks,
         "reasons": plan.reasons,
     }
 

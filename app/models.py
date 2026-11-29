@@ -203,6 +203,34 @@ class PlanReasonOut(BaseModel):
     prop_name: Optional[str] = None
     left_state: Optional[str] = None
     right_state: Optional[str] = None
+    segment_witness: Optional["SegmentWitnessOut"] = Field(
+        default=None,
+        description="NO_GLOBAL_SELECTION 时给出的冲突连续镜头与中间镜头两侧选法见证",
+    )
+
+
+class WitnessTakeOptionOut(BaseModel):
+    middle_take: SelectionItemOut = Field(description="中间镜头上本条候选素材")
+    selection: list[SelectionItemOut] = Field(
+        description="用该中间素材接完该侧（左段或右段）的一整套选法，含中间镜头"
+    )
+
+
+class SegmentWitnessOut(BaseModel):
+    start_position: int = Field(description="最短冲突连续镜头的首镜位置")
+    end_position: int = Field(description="最短冲突连续镜头的末镜位置")
+    middle_shot_id: int
+    middle_shot_position: int
+    middle_shot_label: str
+    left_finishing_takes: list[WitnessTakeOptionOut] = Field(
+        description="中间镜头上能接完左段的全部素材，每条附一套左段选法"
+    )
+    right_finishing_takes: list[WitnessTakeOptionOut] = Field(
+        description="中间镜头上能接完右段的全部素材，每条附一套右段选法"
+    )
+
+
+PlanReasonOut.model_rebuild()
 
 
 class PlanOut(BaseModel):
